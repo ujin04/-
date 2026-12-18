@@ -2,7 +2,8 @@ name: 취업공고 매일 수집
 
 on:
   schedule:
-    - cron: '0 22 * * *'  # UTC 22:00 = KST 07:00
+    - cron: '0 22 * * *'  # 매일 KST 07:00
+  workflow_dispatch:        # ← 이 줄 추가
 
 jobs:
   collect:
@@ -10,7 +11,7 @@ jobs:
     steps:
       - name: 공고 수집 에이전트 호출
         run: |
-          curl -X POST "https://agent-worker.agentria.io/api/agent/ANYcEOMftTfQs9eAi9P6r" \
+          curl -X POST "https://api.agentria.ai/v1/agent-api/ANYcEOMftTfQs9eAi9P6r/chat" \
             -H "Authorization: Bearer ${{ secrets.AGENTRIA_API_KEY }}" \
             -H "Content-Type: application/json" \
             -d '{"message": "오늘 취업 공고를 수집하고 대시보드를 업데이트해줘"}'
