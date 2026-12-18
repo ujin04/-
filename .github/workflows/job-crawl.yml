@@ -1,0 +1,16 @@
+name: 취업공고 매일 수집
+
+on:
+  schedule:
+    - cron: '0 22 * * *'  # UTC 22:00 = KST 07:00
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 공고 수집 에이전트 호출
+        run: |
+          curl -X POST "YOUR_ENDPOINT_URL" \
+            -H "Authorization: Bearer ${{ secrets.AGENTRIA_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"message": "오늘 취업 공고를 수집하고 대시보드를 업데이트해줘"}'
