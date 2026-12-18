@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: 공고 수집 에이전트 호출
         run: |
-          curl -X POST "YOUR_ENDPOINT_URL" \
+          curl -X POST "https://agent-worker.agentria.io/api/agent/ANYcEOMftTfQs9eAi9P6r" \
             -H "Authorization: Bearer ${{ secrets.AGENTRIA_API_KEY }}" \
             -H "Content-Type: application/json" \
             -d '{"message": "오늘 취업 공고를 수집하고 대시보드를 업데이트해줘"}'
